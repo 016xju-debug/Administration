@@ -1,0 +1,2782 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國家考試行政學｜歷屆選擇題刷題與錯題本</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #0f766e;
+      --primary-hover: #0d9488;
+      --primary-light: #f0fdfa;
+      --primary-border: #99f6e4;
+      --accent: #0369a1;
+      --accent-bg: #f0f9ff;
+      --accent-border: #bae6fd;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.2);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.14rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      transition: background 0.2s;
+    }
+
+    .sync-pill:hover { background: rgba(255, 255, 255, 0.25); }
+    .sync-pill.synced { background: rgba(16, 185, 129, 0.28); border-color: rgba(167, 243, 208, 0.55); }
+    .sync-pill.syncing { background: rgba(245, 158, 11, 0.3); border-color: rgba(253, 230, 138, 0.55); }
+    .sync-pill.offline { background: rgba(239, 68, 68, 0.3); border-color: rgba(254, 202, 202, 0.55); }
+
+    /* Desktop / Tablet Tabs */
+    .nav-tabs {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 66px;
+      z-index: 40;
+    }
+
+    .nav-tabs-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs-inner::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 13px 16px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover { color: var(--primary); background: var(--surface-alt); }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-badge {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Dashboard Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-value.primary { color: var(--primary); }
+    .stat-value.success { color: var(--success); }
+    .stat-value.danger { color: var(--danger); }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Filter Chips */
+    .filter-section { margin-bottom: 12px; }
+    .filter-section:last-child { margin-bottom: 0; }
+
+    .filter-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .chip .chip-count {
+      font-size: 0.74rem;
+      opacity: 0.88;
+      background: rgba(15, 23, 42, 0.08);
+      padding: 0 6px;
+      border-radius: 999px;
+    }
+
+    .chip.active .chip-count { background: rgba(255, 255, 255, 0.24); }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Mistake Practice Banner */
+    .mode-banner {
+      background: linear-gradient(135deg, #fff1f2 0%, #fffbeb 100%);
+      border: 1px solid #fecdd3;
+      border-left: 5px solid var(--danger);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mode-banner strong { color: #9f1239; font-size: 0.98rem; }
+    .mode-banner p { font-size: 0.85rem; color: #881337; }
+
+    /* Question Display */
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 13px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-source { background: #1e293b; color: #fff; }
+    .badge-exam { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
+    .badge-chapter { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); }
+    .badge-focus { background: var(--warning-bg); color: #b45309; border: 1px solid var(--warning-border); }
+    .badge-wrong { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .badge-mastered { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.8;
+      margin-bottom: 18px;
+      white-space: pre-wrap;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.98rem;
+      line-height: 1.62;
+      color: var(--text);
+      transition: all 0.16s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-btn:disabled { cursor: default; }
+
+    .option-key {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-top: 1px;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #065f46;
+    }
+
+    .option-btn.correct .option-key {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
+    .option-btn.wrong .option-key {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .explanation-box.is-correct {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+    }
+
+    .explanation-box.is-wrong {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+
+    .result-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .result-title {
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .explanation-content {
+      font-size: 0.94rem;
+      line-height: 1.82;
+      white-space: pre-wrap;
+      color: #1e293b;
+      background: rgba(255, 255, 255, 0.86);
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(15, 23, 42, 0.07);
+    }
+
+    .explanation-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Quiz Navigation */
+    .quiz-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .q-index-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      max-height: 112px;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+
+    .q-dot {
+      width: 34px;
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+
+    .q-dot:hover { border-color: var(--primary); }
+    .q-dot.current { outline: 2.5px solid var(--primary); outline-offset: 1px; }
+    .q-dot.answered-correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+    .q-dot.answered-wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 9px 15px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s;
+      text-decoration: none;
+      line-height: 1.25;
+    }
+
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border-strong); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #047857; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-danger-outline { background: #fff; color: var(--danger); border-color: var(--danger-border); }
+    .btn-danger-outline:hover:not(:disabled) { background: var(--danger-bg); }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-warning:hover:not(:disabled) { background: #b45309; }
+
+    /* Mistake Items */
+    .mistake-chapter-group { margin-bottom: 18px; }
+    .mistake-chapter-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary);
+      padding: 8px 13px;
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mistake-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .mistake-item.mastered { opacity: 0.8; background: #fafafa; }
+
+    .mistake-summary {
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mistake-summary:hover { background: var(--surface-alt); }
+
+    .mistake-detail {
+      display: none;
+      padding: 0 16px 16px 16px;
+      border-top: 1px dashed var(--border);
+      background: var(--surface-alt);
+    }
+
+    .mistake-item.open .mistake-detail { display: block; padding-top: 14px; }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .required-mark { color: var(--danger); margin-left: 2px; }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    textarea.code-area {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      min-height: 230px;
+      line-height: 1.55;
+    }
+
+    .helper-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.85em;
+    }
+
+    .alert {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      margin-top: 12px;
+      white-space: pre-wrap;
+    }
+
+    .alert-success { background: var(--success-bg); border: 1px solid var(--success-border); color: #065f46; }
+    .alert-danger { background: var(--danger-bg); border: 1px solid var(--danger-border); color: #991b1b; }
+    .alert-info { background: var(--accent-bg); border: 1px solid var(--accent-border); color: #075985; }
+    .alert-warning { background: var(--warning-bg); border: 1px solid var(--warning-border); color: #92400e; }
+
+    /* Sync Mode Cards */
+    .sync-mode-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .mode-card {
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.16s;
+      background: var(--surface-alt);
+    }
+
+    .mode-card:hover { border-color: var(--primary); }
+    .mode-card.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .mode-card h4 { font-size: 0.94rem; margin-bottom: 4px; }
+    .mode-card p { font-size: 0.78rem; color: var(--text-muted); }
+
+    .pairing-box {
+      background: #f8fafc;
+      border: 1.5px dashed var(--primary-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .copy-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 46px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 10px; }
+    .empty-state h3 { color: var(--text); margin-bottom: 6px; }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      animation: slideIn 0.22s ease;
+    }
+
+    .toast.success { background: #065f46; }
+    .toast.error { background: #991b1b; }
+    .toast.warning { background: #92400e; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Mobile Bottom Navigation */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.08);
+      z-index: 60;
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .mobile-bottom-nav button {
+      flex: 1;
+      appearance: none;
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 4px 2px;
+      cursor: pointer;
+    }
+
+    .mobile-bottom-nav button .m-icon { font-size: 1.2rem; line-height: 1.1; }
+    .mobile-bottom-nav button.active { color: var(--primary); }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+      .sync-mode-selector { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-tabs { display: none; }
+      .mobile-bottom-nav { display: flex; }
+      .container { padding: 14px 12px; }
+      .card { padding: 15px; }
+      .header-inner { padding: 12px 14px; }
+      .brand h1 { font-size: 1rem; }
+      .brand p { display: none; }
+      .toast-container { right: 12px; left: 12px; bottom: 76px; max-width: none; }
+      .copy-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">🏛️</div>
+        <div>
+          <h1>國家考試行政學｜刷題與錯題本</h1>
+          <p>行政學・行政學概要・行政學大意｜動態章節題庫與跨裝置雲端同步</p>
+        </div>
+      </div>
+      <button id="syncStatusPill" class="sync-pill" onclick="switchTab('sync')" title="點擊前往雲端同步設定">
+        <span id="syncStatusIcon">💾</span>
+        <span id="syncStatusText">本機模式</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Desktop / Tablet Navigation -->
+  <nav class="nav-tabs" aria-label="主要功能分頁">
+    <div class="nav-tabs-inner">
+      <button class="tab-btn active" data-tab="practice" onclick="switchTab('practice')">📝 刷題練習區</button>
+      <button class="tab-btn" data-tab="mistakes" onclick="switchTab('mistakes')">
+        ❌ 錯題本 <span id="navMistakeCount" class="tab-badge">0</span>
+      </button>
+      <button class="tab-btn" data-tab="import" onclick="switchTab('import')">➕ 新增題目／追加新章節</button>
+      <button class="tab-btn" data-tab="sync" onclick="switchTab('sync')">☁️ 雲端同步與配對</button>
+    </div>
+  </nav>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="行動版分頁">
+    <button class="active" data-tab="practice" onclick="switchTab('practice')">
+      <span class="m-icon">📝</span><span>刷題</span>
+    </button>
+    <button data-tab="mistakes" onclick="switchTab('mistakes')">
+      <span class="m-icon">❌</span><span>錯題 (<b id="mobileMistakeCount">0</b>)</span>
+    </button>
+    <button data-tab="import" onclick="switchTab('import')">
+      <span class="m-icon">➕</span><span>新增題庫</span>
+    </button>
+    <button data-tab="sync" onclick="switchTab('sync')">
+      <span class="m-icon">☁️</span><span>雲端同步</span>
+    </button>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 刷題練習區 ==================== -->
+    <section id="tab-practice" class="tab-panel active">
+      <!-- Stats Dashboard -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">題庫總題數</div>
+          <div class="stat-value primary" id="statTotal">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">已作答題數</div>
+          <div class="stat-value" id="statAnswered">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">累計正確率</div>
+          <div class="stat-value success" id="statAccuracy">--%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">待複習錯題數</div>
+          <div class="stat-value danger" id="statMistakes">0</div>
+        </div>
+      </div>
+
+      <!-- Mistake Practice Mode Banner -->
+      <div id="mistakeModeBanner" class="mode-banner" style="display:none;">
+        <div>
+          <strong>🔥 目前為「只練錯題本」專攻模式</strong>
+          <p>系統僅載入待複習錯題供重新作答；答對後可直接選擇「手動移出錯題本」或「標記為已精熟」。</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="exitMistakePracticeMode()">退出錯題模式</button>
+      </div>
+
+      <!-- Multi-dimensional Filter Card -->
+      <div class="card" id="practiceFilterCard">
+        <div class="card-header" style="margin-bottom: 10px;">
+          <div class="card-title">🔍 多維度篩選</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="toggleAllChapters(true)">全選章節</button>
+            <button class="btn btn-outline btn-sm" onclick="toggleAllChapters(false)">取消全選</button>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-label">
+            <span>📚 講義／章節（可複選，匯入新章節將自動擴充）</span>
+          </div>
+          <div class="chip-group" id="chapterChips"></div>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-section" style="margin-bottom:0;">
+            <div class="filter-label"><span>🏛️ 考試別</span></div>
+            <div class="chip-group" id="examTypeChips"></div>
+          </div>
+
+          <div class="filter-section" style="margin-bottom:0;">
+            <div class="filter-label"><span>🎯 出題模式</span></div>
+            <div class="chip-group" id="quizModeChips">
+              <button class="chip active" data-mode="all" onclick="setQuizMode('all')">全部題目</button>
+              <button class="chip" data-mode="unanswered" onclick="setQuizMode('unanswered')">僅未作答</button>
+              <button class="chip" data-mode="random" onclick="setQuizMode('random')">🎲 隨機出題</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Practice Workspace -->
+      <div id="quizWorkspace"></div>
+    </section>
+
+    <!-- ==================== TAB 2: 錯題本 ==================== -->
+    <section id="tab-mistakes" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">❌ 錯題本（Mistake Notebook）</div>
+            <p class="helper-text">答錯時自動收錄並累計錯誤次數與最近錯題時間；答對後可手動移出或標記為已精熟。</p>
+          </div>
+          <button id="btnStartMistakePractice" class="btn btn-danger" onclick="startMistakePracticeMode()">
+            🔥 只練錯題本
+          </button>
+        </div>
+
+        <div class="filter-row" style="border-top:none; padding-top:4px;">
+          <div class="chip-group" id="mistakeStatusChips">
+            <button class="chip active" data-mstatus="active" onclick="setMistakeStatusFilter('active')">待複習</button>
+            <button class="chip" data-mstatus="mastered" onclick="setMistakeStatusFilter('mastered')">已精熟</button>
+            <button class="chip" data-mstatus="all" onclick="setMistakeStatusFilter('all')">全部紀錄</button>
+          </div>
+          <div style="min-width: 230px;">
+            <select id="mistakeChapterSelect" onchange="renderMistakesTab()">
+              <option value="ALL">全部章節</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="mistakesListContainer"></div>
+    </section>
+
+    <!-- ==================== TAB 3: 新增題目／追加新章節 ==================== -->
+    <section id="tab-import" class="tab-panel">
+      <!-- Batch JSON Import -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📥 JSON 批次匯入（主要）</div>
+            <p class="helper-text">貼入符合 Schema 的 JSON 陣列即可批次新增題目；系統會驗證必填欄位、自動去重，並對全新的 <code>noteGroup</code>／<code>noteTitle</code> 自動建立章節分類。</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="fillSampleImportJson()">帶入範例格式</button>
+            <button class="btn btn-outline btn-sm" onclick="formatImportJson()">格式化 JSON</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <textarea id="jsonImportInput" class="code-area" placeholder='[
+  {
+    "noteGroup": "CH4",
+    "noteTitle": "第4章《人事行政》",
+    "noteChapter": "貳、人事分類制度（品位制與職位分類制）",
+    "noteFocus": "品位分類制、職位分類制、功績制",
+    "examType": "普考",
+    "sourceTag": "【113年、普考、行政學概要、第28題】",
+    "pdfUrl": "https://wwwq.moex.gov.tw/",
+    "question": "完整歷屆原題題幹...",
+    "options": { "A": "...", "B": "...", "C": "...", "D": "..." },
+    "answer": "A",
+    "explanation": "【對應章節：...】\n逐選項完整學派理論、代表學者與核心概念解析"
+  }
+]'></textarea>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="handleBatchImport()">✅ 驗證並批次匯入</button>
+          <button class="btn btn-outline" onclick="document.getElementById('jsonImportInput').value=''; document.getElementById('importFeedback').innerHTML='';">清空輸入框</button>
+        </div>
+        <div id="importFeedback"></div>
+      </div>
+
+      <!-- Single Question Form -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">✍️ 單題表單新增（輔助）</div>
+            <p class="helper-text">可選用既有章節代號，或直接輸入全新的 <code>noteGroup</code> 與 <code>noteTitle</code> 動態新增分類。</p>
+          </div>
+        </div>
+
+        <form id="singleQuestionForm" onsubmit="handleSingleQuestionSubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>章節代號 noteGroup <span class="required-mark">*</span></label>
+              <input type="text" id="sqNoteGroup" list="existingGroupList" placeholder="例：CH4" required />
+              <datalist id="existingGroupList"></datalist>
+            </div>
+            <div class="form-group">
+              <label>章節名稱 noteTitle <span class="required-mark">*</span></label>
+              <input type="text" id="sqNoteTitle" list="existingTitleList" placeholder="例：第4章《人事行政》" required />
+              <datalist id="existingTitleList"></datalist>
+            </div>
+            <div class="form-group">
+              <label>對應章節／單元 noteChapter</label>
+              <input type="text" id="sqNoteChapter" placeholder="例：貳、激勵理論與工作設計" />
+            </div>
+            <div class="form-group">
+              <label>核心理論／學者／考點 noteFocus</label>
+              <input type="text" id="sqNoteFocus" placeholder="例：赫茲伯格雙因子理論、保健因子、激勵因子" />
+            </div>
+            <div class="form-group">
+              <label>考試別 examType <span class="required-mark">*</span></label>
+              <select id="sqExamType" required>
+                <option value="高考">高考</option>
+                <option value="普考">普考</option>
+                <option value="地方特考">地方特考</option>
+                <option value="初等考">初等考</option>
+                <option value="其他特考">其他特考</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>題目出處 sourceTag <span class="required-mark">*</span></label>
+              <input type="text" id="sqSourceTag" placeholder="【113年、高考三級、行政學、第12題】" required />
+            </div>
+            <div class="form-group full">
+              <label>考題參考連結 pdfUrl（選填）</label>
+              <input type="url" id="sqPdfUrl" placeholder="https://wwwq.moex.gov.tw/..." />
+            </div>
+            <div class="form-group full">
+              <label>完整歷屆題幹 question <span class="required-mark">*</span></label>
+              <textarea id="sqQuestion" rows="3" placeholder="輸入完整題幹..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label>選項 A <span class="required-mark">*</span></label>
+              <input type="text" id="sqOptA" required />
+            </div>
+            <div class="form-group">
+              <label>選項 B <span class="required-mark">*</span></label>
+              <input type="text" id="sqOptB" required />
+            </div>
+            <div class="form-group">
+              <label>選項 C <span class="required-mark">*</span></label>
+              <input type="text" id="sqOptC" required />
+            </div>
+            <div class="form-group">
+              <label>選項 D <span class="required-mark">*</span></label>
+              <input type="text" id="sqOptD" required />
+            </div>
+            <div class="form-group">
+              <label>正確答案 answer <span class="required-mark">*</span></label>
+              <select id="sqAnswer" required>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>逐選項解析 explanation <span class="required-mark">*</span></label>
+              <textarea id="sqExplanation" rows="4" placeholder="【對應章節：...】&#10;(A)...&#10;(B)..." required></textarea>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary">➕ 加入題庫</button>
+            <button type="reset" class="btn btn-outline">重設表單</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Export & Reset -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🗂️ 題庫匯出與本機資料管理</div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="exportQuestionsJson(false)">⬇️ 匯出目前全部題庫 JSON</button>
+          <button class="btn btn-outline" onclick="exportQuestionsJson(true)">📋 複製全部題庫 JSON</button>
+          <button class="btn btn-warning" onclick="confirmResetProgressOnly()">🧹 僅清除作答與錯題紀錄</button>
+          <button class="btn btn-danger-outline" onclick="confirmResetAllLocalData()">⚠️ 重設／清除本機全部資料</button>
+        </div>
+        <p class="helper-text" style="margin-top:10px;">
+          匯出的 JSON 嚴格符合標準題庫 Schema，可直接用於備份或跨裝置批次匯入。
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 雲端同步與跨裝置配對 ==================== -->
+    <section id="tab-sync" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">☁️ 雲端同步與跨裝置配對</div>
+            <p class="helper-text">預設所有紀錄存於本機 <code>localStorage</code>。設定以下任一免伺服器雲端模式後，每次作答、變更錯題本或匯入題目皆會自動防抖動（1.5 秒）上傳同步。</p>
+          </div>
+        </div>
+
+        <div class="sync-mode-selector">
+          <div class="mode-card" data-smode="none" onclick="selectSyncModeUI('none')">
+            <h4>💾 僅本機儲存</h4>
+            <p>關閉雲端同步，練習進度與題庫僅儲存在目前瀏覽器。</p>
+          </div>
+          <div class="mode-card" data-smode="firebase" onclick="selectSyncModeUI('firebase')">
+            <h4>🔥 模式 A：Firebase RTDB</h4>
+            <p>輸入 Realtime Database URL 與自訂 Sync ID，免 Token 即時同步。</p>
+          </div>
+          <div class="mode-card" data-smode="gist" onclick="selectSyncModeUI('gist')">
+            <h4>🐙 模式 B：GitHub Gist</h4>
+            <p>輸入 Personal Access Token 與 Gist ID（留空可自動建立私密 Gist）。</p>
+          </div>
+        </div>
+
+        <!-- Firebase Form -->
+        <div id="syncFormFirebase" style="display:none;">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Firebase Database URL <span class="required-mark">*</span></label>
+              <input type="url" id="fbUrl" placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app" />
+              <span class="helper-text">請確認 Firebase Realtime Database 規則允許 <code>/pubAdminSync</code> 路徑讀寫。</span>
+            </div>
+            <div class="form-group">
+              <label>自訂同步碼 Sync ID <span class="required-mark">*</span></label>
+              <input type="text" id="fbSyncId" placeholder="例：pubadmin-mykey-2026（限英數、-、_）" />
+              <span class="helper-text">跨裝置使用相同 Sync ID 即可共用進度與擴充題庫。</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- GitHub Gist Form -->
+        <div id="syncFormGist" style="display:none;">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>GitHub Personal Access Token (PAT) <span class="required-mark">*</span></label>
+              <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx（需勾選 gist 權限）" />
+              <span class="helper-text">Token 僅保存於本機瀏覽器，不會寫入同步的 JSON 內容。</span>
+            </div>
+            <div class="form-group">
+              <label>Gist ID（選填，留空將自動建立私密 Gist）</label>
+              <input type="text" id="ghGistId" placeholder="留空並點擊儲存上傳，系統將自動建立並回填 ID" />
+              <span class="helper-text">若已有既有同步 Gist，填入 ID 後點擊「從雲端拉取」即可同步。</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+          <button class="btn btn-primary" onclick="saveSyncConfigAndTest()">💾 儲存設定並立即上傳</button>
+          <button class="btn btn-success" onclick="manualPullFromCloud()">⬇️ 從雲端拉取最新資料</button>
+          <button class="btn btn-outline" onclick="manualPushToCloud()">⬆️ 手動強制上傳</button>
+        </div>
+
+        <div id="syncFeedback"></div>
+
+        <!-- Cross-Device Pairing Link -->
+        <div class="pairing-box" id="pairingSection" style="display:none;">
+          <div class="card-title" style="font-size:0.96rem; margin-bottom:6px;">🔗 一鍵跨裝置配對連結</div>
+          <p class="helper-text">
+            將下方連結傳送至手機或平板瀏覽器開啟，將自動載入雲端設定並拉取最新題庫與錯題本（設定參數置於 <code>#hash</code> 區段，載入後即自動自網址列清除）。
+          </p>
+          <div class="copy-row">
+            <input type="text" id="pairingLinkOutput" readonly />
+            <button class="btn btn-primary" onclick="copyPairingLink()">📋 複製配對連結</button>
+          </div>
+          <div class="alert alert-warning" style="margin-top:10px; font-size:0.8rem;">
+            🔒 安全提醒：配對連結內含您的同步碼或 GitHub Token，請僅於個人裝置間傳送，切勿公開分享。
+          </div>
+        </div>
+
+        <!-- Manual Pairing Input (Helpful when opening file:// locally) -->
+        <div style="margin-top:18px; padding-top:16px; border-top:1px dashed var(--border);">
+          <div class="filter-label"><span>📲 手動貼上配對連結／代碼（本機 <code>file://</code> 開啟時同樣適用）</span></div>
+          <div class="copy-row">
+            <input type="text" id="manualPairInput" placeholder="貼上完整配對網址或 #pair=... 代碼" />
+            <button class="btn btn-outline" onclick="applyManualPairingInput()">套用並拉取雲端資料</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    /* =========================================================================
+       1. 內建預設行政學歷屆選擇題範例題庫（嚴格遵循指定 JSON Schema）
+       ========================================================================= */
+    const DEFAULT_QUESTIONS = [
+      {
+        noteGroup: "CH1",
+        noteTitle: "第1章《行政學基礎理論》",
+        noteChapter: "貳、修正理論時期—理性決策學派",
+        noteFocus: "賽蒙（H. Simon）、有限理性、行政人、行政諺語",
+        examType: "高考",
+        sourceTag: "【113年、高考三級、行政學、第5題】",
+        pdfUrl: "https://wwwq.moex.gov.tw/",
+        question: "依賽蒙（H. Simon）於《行政行為》中所提出之「有限理性（Bounded Rationality）」決策理論，下列敘述何者錯誤？",
+        options: {
+          A: "決策者假定為追求滿意決策的「行政人」，而非追求最佳決策的「經濟人」",
+          B: "行政決策過程可區分為情報（Intelligence）、設計（Design）與選擇（Choice）三個活動階段",
+          C: "受限於時間、資訊、認知能力與成本限制，決策者難以窮盡所有備選方案與後果",
+          D: "主張傳統行政學已建立放諸四海皆準的「行政原則」，可作為理性決策之唯一準繩"
+        },
+        answer: "D",
+        explanation: "【對應章節：第1章 修正理論時期—理性決策學派（賽蒙）】\n(A) 正確：相對於傳統廣博理性假定「經濟人」追求最佳解，賽蒙提出「行政人」在限制條件下尋求「滿意決策」。\n(B) 正確：賽蒙將行政視為決策過程，分為情報（蒐集資料）、設計（擬定備選方案）、選擇（擇定滿意方案）三階段。\n(C) 正確：人類理性受限於心理認知、多元價值、組織結構、時間與成本等因素。\n(D) 錯誤（本題正解）：賽蒙嚴厲批判傳統行政理論所歸納的原則彼此矛盾、經不起科學驗證，僅為「行政諺語（Proverbs of Administration）」。"
+      },
+      {
+        noteGroup: "CH1",
+        noteTitle: "第1章《行政學基礎理論》",
+        noteChapter: "參、整合理論時期—行政生態學",
+        noteFocus: "雷格斯（F. Riggs）、稜柱型社會、異質性、形式主義、重疊性",
+        examType: "普考",
+        sourceTag: "【112年、普考、行政學概要、第8題】",
+        pdfUrl: "https://wwwq.moex.gov.tw/",
+        question: "雷格斯（F. Riggs）運用生態系統觀點建構「稜柱型社會（Prismatic Society）」模型，用以詮釋開發中國家過渡時期的行政現象。下列何者非屬該模型所歸納之核心特徵？",
+        options: {
+          A: "異質性（Heterogeneity）",
+          B: "形式主義（Formalism）",
+          C: "重疊性（Overlapping）",
+          D: "高度專業分工與法理型權威之完全確立"
+        },
+        answer: "D",
+        explanation: "【對應章節：第1章 整合理論時期—生態系統論（雷格斯）】\n(A) 屬於稜柱型社會特徵：社會同時並存現代化與傳統落後的制度、價值與實務。\n(B) 屬於稜柱型社會特徵：法律規章的應然規範與實際行政運作的實然面存在嚴重落差。\n(C) 屬於稜柱型社會特徵：已分化之現代行政結構仍受傳統家族、宗教、人情等非正式結構滲透重疊。\n(D) 非屬稜柱型社會特徵（本題正解）：高度專業分工、制度化與民主法理權威係雷格斯所稱「繞射型社會（已開發國家）」之特徵。"
+      },
+      {
+        noteGroup: "CH2",
+        noteTitle: "第2章《組織理論與設計》",
+        noteChapter: "參、新型組織結構—專案與矩陣組織",
+        noteFocus: "矩陣組織（Matrix Organization）、雙重指揮鏈、雙重忠貞",
+        examType: "地方特考",
+        sourceTag: "【112年、地方特考三等、行政學、第14題】",
+        pdfUrl: "https://wwwq.moex.gov.tw/",
+        question: "關於結合功能部門與專案編組之「矩陣組織（Matrix Organization）」，下列敘述何者錯誤？",
+        options: {
+          A: "有助於打破部門藩籬、改善傳統功能分部之本位主義",
+          B: "成員同時受功能主管與專案主管指揮，易產生「雙重忠貞」與職權衝突",
+          C: "具備高度彈性與開放性，能因應跨部會或臨時性複雜任務",
+          D: "指揮體系單一明確且人員流動低，能大幅減少內部溝通協調成本"
+        },
+        answer: "D",
+        explanation: "【對應章節：第2章 組織結構類型—矩陣組織】\n(A) 正確：矩陣組織整合跨部門人力，促進成員頻繁互動，有效降低本位主義。\n(B) 正確：因同時存在垂直功能線與水平專案線，打破單一隸屬原則，容易引發主管職權衝突與員工雙重忠貞困境。\n(C) 正確：結合專案組織之彈性優勢，適合處理複雜、跨領域之特殊任務。\n(D) 錯誤（本題正解）：矩陣組織係「雙重指揮體系」，執行與協調過程較為複雜，且成員任務變動頻繁，易造成心理不安與較高的協調成本。"
+      },
+      {
+        noteGroup: "CH3",
+        noteTitle: "第3章《公共政策》",
+        noteChapter: "貳、政策問題類型與決策途徑",
+        noteFocus: "結構不良政策問題、漸進決策、廣博理性、混合掃描",
+        examType: "初等考",
+        sourceTag: "【113年、初等考試、行政學大意、第31題】",
+        pdfUrl: "https://wwwq.moex.gov.tw/",
+        question: "在公共政策分析中，若一項公共問題涉及眾多利害關係人、備選方案繁多、各方價值共識低落且結果難以預測（如長期能源轉型或年金改革），屬於「結構不良（Ill-structured）」政策問題，實務上通常最適合採取下列何種決策模式？",
+        options: {
+          A: "廣博理性決策模式",
+          B: "漸進決策模式",
+          C: "標準作業程序（SOP）決策模式",
+          D: "單一目標極大化線性規劃模式"
+        },
+        answer: "B",
+        explanation: "【對應章節：第3章 政策問題類型與決策模式】\n(A) 錯誤：廣博理性決策適用於決策者少、共識高、結果可預測之「結構良好」政策問題。\n(B) 正確：面對決策者多、價值分歧且高度不確定的「結構不良」問題，林布隆（C. Lindblom）之漸進決策模式透過微幅調適與政治協商，較具政治可行性。\n(C) 錯誤：標準作業程序（SOP）適用於例行性、高度結構化之行政作業。\n(D) 錯誤：結構不良問題存在多元且相互衝突的價值目標，難以化約為單一目標進行線性極大化。"
+      },
+      {
+        noteGroup: "CH5",
+        noteTitle: "第5章《民主行政與行政倫理》",
+        noteChapter: "壹、新公共行政（NPA）與明諾布魯克觀點",
+        noteFocus: "瓦爾多（D. Waldo）、馬瑞尼（F. Marini）、後邏輯實證論、社會公平、協合式組織",
+        examType: "高考",
+        sourceTag: "【113年、高考三級、行政學、第22題】",
+        pdfUrl: "https://wwwq.moex.gov.tw/",
+        question: "關於 1968 年第一次明諾布魯克會議（Minnowbrook Conference）所倡導之「新公共行政（New Public Administration, NPA）」核心主張，下列敘述何者正確？",
+        options: {
+          A: "堅持邏輯實證論與價值中立，強調行政研究應嚴格區分事實與價值",
+          B: "主張政治與行政應徹底二分，文官僅須保持消極中立並服從命令",
+          C: "強調入世相關性與社會公平正義，並主張以「協合式組織」取代傳統官僚體制",
+          D: "視公民為市場中的消費者，主張大規模民營化並以競爭機制取代政府職能"
+        },
+        answer: "C",
+        explanation: "【對應章節：第5章 民主行政—新公共行政（NPA）】\n(A) 錯誤：NPA 反對純粹邏輯實證論，主張「後邏輯實證論」，強調事實與價值並重。\n(B) 錯誤：NPA 認為行政人員無法脫離價值判斷，主張「政治與行政合一」及文官扮演社會公平促進者與變遷催生者。\n(C) 正確：由瓦爾多促成、馬瑞尼整理之明諾布魯克觀點，強調趨向入世相關的公共行政、關注弱勢與社會公平、適應動盪環境，並發展「協合式組織（專案團隊、多元權威）」以取代僵化官僚。\n(D) 錯誤：視人民為顧客並引入市場競爭機制，屬於 1980 年代興起之「新公共管理（NPM）」主張。"
+      },
+      {
+        noteGroup: "CH6",
+        noteTitle: "第6章《公共管理與政府再造》",
+        noteChapter: "參、政府再造與企業型政府",
+        noteFocus: "歐斯本（D. Osborne）、傅瑞奇（P. Plastrik）、五C策略、核心策略",
+        examType: "其他特考",
+        sourceTag: "【112年、身障特考三等、行政學、第19題】",
+        pdfUrl: "https://wwwq.moex.gov.tw/",
+        question: "歐斯本（D. Osborne）與傅瑞奇（P. Plastrik）提出政府再造之「五C策略（Five Cs）」，其中主張釐清公部門組織目標與角色定位，落實「政府領航、民間操槳」理念者，屬於下列何種策略？",
+        options: {
+          A: "核心策略（Core Strategy）",
+          B: "後效策略（Consequence Strategy）",
+          C: "控制策略（Control Strategy）",
+          D: "文化策略（Culture Strategy）"
+        },
+        answer: "A",
+        explanation: "【對應章節：第6章 政府再造—歐斯本與傅瑞奇五C策略】\n(A) 正確：「核心策略（Core Strategy）」旨在釐清政府角色與目標，將決策領航功能與服務輸送操槳功能分離。\n(B) 錯誤：「後效策略（Consequence Strategy）」著重改變誘因結構，強調企業化管理、良性競爭與績效管理，重視最終產出。\n(C) 錯誤：「控制策略（Control Strategy）」強調權力下放，透過組織授能、員工授能與社區授能取代僵化控制。\n(D) 錯誤：「文化策略（Culture Strategy）」致力於改變組織習慣、心智模式與文化，以形塑企業家精神。"
+      }
+    ];
+
+    /* =========================================================================
+       2. 常數與狀態管理（獨立儲存鍵值與雲端路徑，避免與其他科目衝突）
+       ========================================================================= */
+    const STORAGE_KEY_DATA = "pubAdminQuiz_data_v1";
+    const STORAGE_KEY_SYNC = "pubAdminQuiz_syncConfig_v1";
+    const EXAM_TYPES = ["全部", "高考", "普考", "地方特考", "初等考", "其他特考"];
+    const GIST_FILENAME = "pub-admin-quiz-data.json";
+    const FIREBASE_PATH = "pubAdminSync";
+
+    let appState = {
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      questions: [],
+      answers: {},   // { [qId]: { selected: 'A', isCorrect: true, answeredAt: ISO } }
+      mistakes: {}   // { [qId]: { wrongCount: 1, lastWrongAt: ISO, mastered: false } }
+    };
+
+    let syncConfig = {
+      mode: "none", // "none" | "firebase" | "gist"
+      firebaseUrl: "",
+      firebaseSyncId: "",
+      githubToken: "",
+      githubGistId: ""
+    };
+
+    let uiState = {
+      activeTab: "practice",
+      selectedChapters: new Set(),
+      examType: "全部",
+      quizMode: "all", // "all" | "unanswered" | "random"
+      mistakePracticeMode: false,
+      mistakeSessionAnswered: new Set(), // 紀錄本次錯題專攻模式中已重新作答之題目
+      filteredIds: [],
+      currentIndex: 0,
+      mistakeStatusFilter: "active", // "active" | "mastered" | "all"
+      syncTimer: null,
+      pendingUpload: false,
+      lastSyncedAt: null
+    };
+
+    /* =========================================================================
+       3. 工具函式（雜湊、XSS 防護、日期格式化、Base64 UTF-8）
+       ========================================================================= */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizeText(str) {
+      return String(str || "").trim().replace(/\s+/g, " ");
+    }
+
+    function fastHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(36);
+    }
+
+    function getQuestionId(q) {
+      const key = normalizeText(q.sourceTag) || normalizeText(q.question);
+      return "pa_" + fastHash(key);
+    }
+
+    function isSafeUrl(url) {
+      if (!url || typeof url !== "string") return false;
+      return /^https?:\/\//i.test(url.trim());
+    }
+
+    function formatDateTime(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return "";
+      const pad = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function formatTimeOnly(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return "";
+      const pad = n => String(n).padStart(2, "0");
+      return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function encodeBase64Utf8(obj) {
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      let bin = "";
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodeBase64Utf8(b64) {
+      let str = b64.replace(/-/g, "+").replace(/_/g, "/");
+      while (str.length % 4) str += "=";
+      const bin = atob(str);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(8px)";
+        el.style.transition = "all 0.2s";
+        setTimeout(() => el.remove(), 220);
+      }, 3000);
+    }
+
+    /* =========================================================================
+       4. 本機資料載入、章節目錄與儲存
+       ========================================================================= */
+    function getChapterCatalog() {
+      const map = new Map();
+      for (const q of appState.questions) {
+        const group = normalizeText(q.noteGroup) || "未分類";
+        const title = normalizeText(q.noteTitle) || group;
+        if (!map.has(group)) {
+          map.set(group, { noteGroup: group, noteTitle: title, count: 0 });
+        }
+        map.get(group).count++;
+      }
+      return Array.from(map.values()).sort((a, b) =>
+        a.noteGroup.localeCompare(b.noteGroup, "zh-Hant", { numeric: true })
+      );
+    }
+
+    function loadLocalData() {
+      try {
+        const rawSync = localStorage.getItem(STORAGE_KEY_SYNC);
+        if (rawSync) syncConfig = { ...syncConfig, ...JSON.parse(rawSync) };
+      } catch (e) {
+        console.warn("讀取同步設定失敗:", e);
+      }
+
+      try {
+        const rawData = localStorage.getItem(STORAGE_KEY_DATA);
+        if (rawData) {
+          const parsed = JSON.parse(rawData);
+          if (parsed && Array.isArray(parsed.questions) && parsed.questions.length > 0) {
+            appState = {
+              version: 1,
+              updatedAt: parsed.updatedAt || new Date().toISOString(),
+              questions: parsed.questions,
+              answers: parsed.answers || {},
+              mistakes: parsed.mistakes || {}
+            };
+          } else {
+            initDefaultQuestions();
+          }
+        } else {
+          initDefaultQuestions();
+        }
+      } catch (e) {
+        console.warn("讀取題庫失敗，載入預設題庫:", e);
+        initDefaultQuestions();
+      }
+
+      uiState.selectedChapters = new Set(getChapterCatalog().map(c => c.noteGroup));
+    }
+
+    function initDefaultQuestions() {
+      appState = {
+        version: 1,
+        updatedAt: new Date().toISOString(),
+        questions: JSON.parse(JSON.stringify(DEFAULT_QUESTIONS)),
+        answers: {},
+        mistakes: {}
+      };
+      persistLocalOnly();
+    }
+
+    function persistLocalOnly() {
+      try {
+        localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(appState));
+      } catch (e) {
+        showToast("本機儲存空間不足，請先匯出 JSON 備份", "error");
+      }
+    }
+
+    function saveData(triggerSync = true) {
+      appState.updatedAt = new Date().toISOString();
+      persistLocalOnly();
+      if (triggerSync && syncConfig.mode !== "none") {
+        scheduleCloudSync();
+      }
+    }
+
+    function saveSyncConfigLocal() {
+      localStorage.setItem(STORAGE_KEY_SYNC, JSON.stringify(syncConfig));
+    }
+
+    /* =========================================================================
+       5. 分頁切換與統計儀表板
+       ========================================================================= */
+    function switchTab(tabName) {
+      uiState.activeTab = tabName;
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".tab-btn, .mobile-bottom-nav button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+
+      if (tabName === "practice") renderPracticeTab();
+      if (tabName === "mistakes") renderMistakesTab();
+      if (tabName === "import") renderImportHelpers();
+      if (tabName === "sync") renderSyncTab();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderStats() {
+      const total = appState.questions.length;
+      const validIds = new Set(appState.questions.map(getQuestionId));
+      let answered = 0;
+      let correct = 0;
+
+      for (const [id, rec] of Object.entries(appState.answers)) {
+        if (!validIds.has(id)) continue;
+        answered++;
+        if (rec.isCorrect) correct++;
+      }
+
+      let activeMistakes = 0;
+      for (const [id, m] of Object.entries(appState.mistakes)) {
+        if (validIds.has(id) && !m.mastered) activeMistakes++;
+      }
+
+      const acc = answered > 0 ? Math.round((correct / answered) * 100) + "%" : "--%";
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statAnswered").textContent = answered;
+      document.getElementById("statAccuracy").textContent = acc;
+      document.getElementById("statMistakes").textContent = activeMistakes;
+      document.getElementById("navMistakeCount").textContent = activeMistakes;
+      document.getElementById("mobileMistakeCount").textContent = activeMistakes;
+    }
+
+    /* =========================================================================
+       6. Tab 1：刷題練習區
+       ========================================================================= */
+    function rebuildFilteredList(preserveCurrentId = true) {
+      const prevId = preserveCurrentId ? uiState.filteredIds[uiState.currentIndex] : null;
+      let list = appState.questions.map(q => ({ id: getQuestionId(q), q }));
+
+      if (uiState.mistakePracticeMode) {
+        list = list.filter(item => {
+          const m = appState.mistakes[item.id];
+          return m && !m.mastered;
+        });
+      } else {
+        list = list.filter(item => {
+          const grp = normalizeText(item.q.noteGroup) || "未分類";
+          if (!uiState.selectedChapters.has(grp)) return false;
+          if (uiState.examType !== "全部" && normalizeText(item.q.examType) !== uiState.examType) return false;
+          if (uiState.quizMode === "unanswered" && appState.answers[item.id]) return false;
+          return true;
+        });
+      }
+
+      let ids = list.map(item => item.id);
+
+      if (uiState.quizMode === "random" && !preserveCurrentId && !uiState.mistakePracticeMode) {
+        for (let i = ids.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [ids[i], ids[j]] = [ids[j], ids[i]];
+        }
+      }
+
+      uiState.filteredIds = ids;
+      if (ids.length === 0) {
+        uiState.currentIndex = 0;
+      } else if (prevId && ids.includes(prevId)) {
+        uiState.currentIndex = ids.indexOf(prevId);
+      } else {
+        uiState.currentIndex = Math.max(0, Math.min(uiState.currentIndex, ids.length - 1));
+      }
+    }
+
+    function toggleChapter(group) {
+      if (uiState.selectedChapters.has(group)) {
+        uiState.selectedChapters.delete(group);
+      } else {
+        uiState.selectedChapters.add(group);
+      }
+      uiState.currentIndex = 0;
+      rebuildFilteredList(false);
+      renderPracticeTab();
+    }
+
+    function toggleAllChapters(selectAll) {
+      const catalog = getChapterCatalog();
+      uiState.selectedChapters = selectAll ? new Set(catalog.map(c => c.noteGroup)) : new Set();
+      uiState.currentIndex = 0;
+      rebuildFilteredList(false);
+      renderPracticeTab();
+    }
+
+    function setExamTypeFilter(type) {
+      uiState.examType = type;
+      uiState.currentIndex = 0;
+      rebuildFilteredList(false);
+      renderPracticeTab();
+    }
+
+    function setQuizMode(mode) {
+      uiState.quizMode = mode;
+      uiState.currentIndex = 0;
+      rebuildFilteredList(false);
+      renderPracticeTab();
+    }
+
+    function startMistakePracticeMode() {
+      const validIds = new Set(appState.questions.map(getQuestionId));
+      const activeCount = Object.entries(appState.mistakes).filter(([id, m]) => validIds.has(id) && !m.mastered).length;
+      if (activeCount === 0) {
+        showToast("目前沒有待複習的錯題！", "success");
+        return;
+      }
+      uiState.mistakePracticeMode = true;
+      uiState.mistakeSessionAnswered = new Set();
+      uiState.currentIndex = 0;
+      rebuildFilteredList(false);
+      switchTab("practice");
+      showToast(`已進入只練錯題本模式，共 ${uiState.filteredIds.length} 題`, "info");
+    }
+
+    function exitMistakePracticeMode() {
+      uiState.mistakePracticeMode = false;
+      uiState.mistakeSessionAnswered = new Set();
+      uiState.currentIndex = 0;
+      rebuildFilteredList(false);
+      renderPracticeTab();
+    }
+
+    function renderPracticeFilters() {
+      const catalog = getChapterCatalog();
+      const chContainer = document.getElementById("chapterChips");
+      chContainer.innerHTML = catalog.map(c => {
+        const active = uiState.selectedChapters.has(c.noteGroup) ? "active" : "";
+        return `<button class="chip ${active}" data-group="${escapeHtml(c.noteGroup)}" onclick="toggleChapter(this.dataset.group)">
+          <span>${escapeHtml(c.noteTitle)}</span>
+          <span class="chip-count">${c.count}</span>
+        </button>`;
+      }).join("");
+
+      const exContainer = document.getElementById("examTypeChips");
+      exContainer.innerHTML = EXAM_TYPES.map(t => {
+        const active = uiState.examType === t ? "active" : "";
+        return `<button class="chip ${active}" data-exam="${escapeHtml(t)}" onclick="setExamTypeFilter(this.dataset.exam)">${escapeHtml(t)}</button>`;
+      }).join("");
+
+      document.querySelectorAll("#quizModeChips .chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === uiState.quizMode);
+      });
+
+      document.getElementById("mistakeModeBanner").style.display = uiState.mistakePracticeMode ? "flex" : "none";
+      document.getElementById("practiceFilterCard").style.display = uiState.mistakePracticeMode ? "none" : "block";
+    }
+
+    function isQuestionAnsweredInCurrentView(qId) {
+      const ansRec = appState.answers[qId];
+      if (!ansRec) return false;
+      if (uiState.mistakePracticeMode) {
+        return uiState.mistakeSessionAnswered.has(qId);
+      }
+      return true;
+    }
+
+    function renderPracticeTab() {
+      renderStats();
+      renderPracticeFilters();
+
+      if (uiState.filteredIds.length === 0) {
+        rebuildFilteredList(true);
+      }
+
+      const workspace = document.getElementById("quizWorkspace");
+      if (uiState.filteredIds.length === 0) {
+        workspace.innerHTML = `
+          <div class="card empty-state">
+            <div class="empty-icon">📭</div>
+            <h3>目前篩選條件下沒有題目</h3>
+            <p>${uiState.mistakePracticeMode ? "太棒了！所有待複習錯題都已清空。" : "請嘗試勾選更多講義章節、切換考試別，或切換為「全部題目」。"}</p>
+            <div style="margin-top:16px;">
+              ${uiState.mistakePracticeMode
+                ? `<button class="btn btn-primary" onclick="exitMistakePracticeMode()">返回一般刷題區</button>`
+                : `<button class="btn btn-primary" onclick="resetPracticeFilters()">重設篩選條件</button>`}
+            </div>
+          </div>`;
+        return;
+      }
+
+      const qMap = new Map(appState.questions.map(q => [getQuestionId(q), q]));
+      const currentId = uiState.filteredIds[uiState.currentIndex];
+      const q = qMap.get(currentId);
+      if (!q) {
+        rebuildFilteredList(false);
+        return renderPracticeTab();
+      }
+
+      const ansRec = appState.answers[currentId];
+      const mistakeRec = appState.mistakes[currentId];
+      const inActiveMistakes = mistakeRec && !mistakeRec.mastered;
+      const showAnswered = isQuestionAnsweredInCurrentView(currentId);
+
+      const optionsHtml = ["A", "B", "C", "D"].map(key => {
+        const text = (q.options && q.options[key]) ? q.options[key] : "";
+        let cls = "";
+        if (showAnswered) {
+          if (key === q.answer) cls = "correct";
+          else if (key === ansRec.selected && key !== q.answer) cls = "wrong";
+        }
+        return `
+          <button class="option-btn ${cls}" ${showAnswered ? "disabled" : ""} data-qid="${escapeHtml(currentId)}" data-opt="${key}" onclick="handleSelectOption(this.dataset.qid, this.dataset.opt)">
+            <span class="option-key">${key}</span>
+            <span>${escapeHtml(text)}</span>
+          </button>`;
+      }).join("");
+
+      let explanationHtml = "";
+      if (showAnswered) {
+        const isCorrect = ansRec.selected === q.answer;
+        const pdfBtn = isSafeUrl(q.pdfUrl)
+          ? `<a href="${escapeHtml(q.pdfUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">📄 參考題目來源（另開分頁）</a>`
+          : "";
+
+        let mistakeActionBtns = "";
+        if (isCorrect && mistakeRec && !mistakeRec.mastered) {
+          mistakeActionBtns = `
+            <button class="btn btn-success btn-sm" data-qid="${escapeHtml(currentId)}" onclick="markMistakeMastered(this.dataset.qid, true)">✅ 標記為已精熟</button>
+            <button class="btn btn-danger-outline btn-sm" data-qid="${escapeHtml(currentId)}" onclick="removeMistake(this.dataset.qid)">🗑️ 手動移出錯題本</button>
+          `;
+        } else if (!mistakeRec) {
+          mistakeActionBtns = `<button class="btn btn-outline btn-sm" data-qid="${escapeHtml(currentId)}" onclick="addMistakeManually(this.dataset.qid)">📌 手動加入錯題本</button>`;
+        }
+
+        explanationHtml = `
+          <div class="explanation-box ${isCorrect ? "is-correct" : "is-wrong"}">
+            <div class="result-banner">
+              <div class="result-title">
+                ${isCorrect ? "✅ 答對了！" : `❌ 答錯了！正確答案為 (${escapeHtml(q.answer)})，您選擇 (${escapeHtml(ansRec.selected)})`}
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                ${mistakeActionBtns}
+                <button class="btn btn-outline btn-sm" data-qid="${escapeHtml(currentId)}" onclick="retrySingleQuestion(this.dataset.qid)">🔄 重做此題</button>
+              </div>
+            </div>
+            <div class="explanation-content">${escapeHtml(q.explanation || "尚無詳解")}</div>
+            <div class="explanation-footer">
+              <span class="helper-text">💡 桌機快捷鍵：A / B / C / D 選答，← / → 切換上／下一題</span>
+              ${pdfBtn}
+            </div>
+          </div>`;
+      }
+
+      const dotsHtml = uiState.filteredIds.map((id, idx) => {
+        const r = appState.answers[id];
+        let cls = idx === uiState.currentIndex ? "current" : "";
+        if (r && isQuestionAnsweredInCurrentView(id)) {
+          cls += r.isCorrect ? " answered-correct" : " answered-wrong";
+        }
+        return `<button class="q-dot ${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+      }).join("");
+
+      workspace.innerHTML = `
+        <div class="card">
+          <div class="card-header" style="margin-bottom:10px;">
+            <span style="font-size:0.86rem; font-weight:700; color:var(--text-muted);">
+              第 ${uiState.currentIndex + 1} / ${uiState.filteredIds.length} 題
+            </span>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              ${inActiveMistakes ? `<span class="badge badge-wrong">❌ 錯題本（錯 ${mistakeRec.wrongCount} 次）</span>` : ""}
+              ${mistakeRec && mistakeRec.mastered ? `<span class="badge badge-mastered">🏅 已精熟</span>` : ""}
+            </div>
+          </div>
+
+          <div class="question-meta">
+            ${q.sourceTag ? `<span class="badge badge-source">${escapeHtml(q.sourceTag)}</span>` : ""}
+            ${q.examType ? `<span class="badge badge-exam">${escapeHtml(q.examType)}</span>` : ""}
+            <span class="badge badge-chapter">📚 ${escapeHtml(q.noteTitle || q.noteGroup)}</span>
+            ${q.noteChapter ? `<span class="badge badge-chapter">🔖 ${escapeHtml(q.noteChapter)}</span>` : ""}
+            ${q.noteFocus ? `<span class="badge badge-focus">🎯 考點：${escapeHtml(q.noteFocus)}</span>` : ""}
+          </div>
+
+          <div class="question-text">${escapeHtml(q.question)}</div>
+
+          <div class="options-list">${optionsHtml}</div>
+
+          ${explanationHtml}
+
+          <div class="quiz-nav">
+            <button class="btn btn-outline" onclick="navigateQuestion(-1)" ${uiState.currentIndex === 0 ? "disabled" : ""}>⬅️ 上一題</button>
+            <div style="display:flex; gap:8px;">
+              ${uiState.quizMode === "random" && !uiState.mistakePracticeMode ? `<button class="btn btn-outline btn-sm" onclick="reshuffleCurrentList()">🎲 重新洗牌</button>` : ""}
+              <button class="btn btn-primary" onclick="navigateQuestion(1)" ${uiState.currentIndex >= uiState.filteredIds.length - 1 ? "disabled" : ""}>下一題 ➡️</button>
+            </div>
+          </div>
+
+          <div class="q-index-strip" aria-label="題號快速跳轉">${dotsHtml}</div>
+        </div>
+      `;
+    }
+
+    function resetPracticeFilters() {
+      toggleAllChapters(true);
+      uiState.examType = "全部";
+      uiState.quizMode = "all";
+      rebuildFilteredList(false);
+      renderPracticeTab();
+    }
+
+    function handleSelectOption(qId, optKey) {
+      const q = appState.questions.find(item => getQuestionId(item) === qId);
+      if (!q) return;
+
+      const isCorrect = optKey === q.answer;
+      const now = new Date().toISOString();
+
+      appState.answers[qId] = {
+        selected: optKey,
+        isCorrect,
+        answeredAt: now
+      };
+
+      if (uiState.mistakePracticeMode) {
+        uiState.mistakeSessionAnswered.add(qId);
+      }
+
+      if (!isCorrect) {
+        const existing = appState.mistakes[qId];
+        appState.mistakes[qId] = {
+          wrongCount: existing ? existing.wrongCount + 1 : 1,
+          lastWrongAt: now,
+          mastered: false
+        };
+        showToast("已自動收錄至錯題本", "warning");
+      }
+
+      saveData(true);
+      renderPracticeTab();
+    }
+
+    function retrySingleQuestion(qId) {
+      delete appState.answers[qId];
+      uiState.mistakeSessionAnswered.delete(qId);
+      saveData(true);
+      renderPracticeTab();
+    }
+
+    function navigateQuestion(delta) {
+      const next = uiState.currentIndex + delta;
+      if (next >= 0 && next < uiState.filteredIds.length) {
+        uiState.currentIndex = next;
+        renderPracticeTab();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      uiState.currentIndex = idx;
+      renderPracticeTab();
+    }
+
+    function reshuffleCurrentList() {
+      rebuildFilteredList(false);
+      uiState.currentIndex = 0;
+      renderPracticeTab();
+      showToast("已重新隨機洗牌", "info");
+    }
+
+    /* =========================================================================
+       7. Tab 2：錯題本管理
+       ========================================================================= */
+    function addMistakeManually(qId) {
+      appState.mistakes[qId] = {
+        wrongCount: appState.mistakes[qId]?.wrongCount || 1,
+        lastWrongAt: new Date().toISOString(),
+        mastered: false
+      };
+      saveData(true);
+      showToast("已手動加入錯題本", "info");
+      renderPracticeTab();
+    }
+
+    function markMistakeMastered(qId, isMastered) {
+      if (!appState.mistakes[qId]) return;
+      appState.mistakes[qId].mastered = isMastered;
+      saveData(true);
+      showToast(isMastered ? "已標記為精熟 🏅" : "已移回待複習錯題", "success");
+      if (uiState.activeTab === "practice") {
+        if (uiState.mistakePracticeMode) rebuildFilteredList(false);
+        renderPracticeTab();
+      } else {
+        renderMistakesTab();
+      }
+      renderStats();
+    }
+
+    function removeMistake(qId) {
+      if (!appState.mistakes[qId]) return;
+      delete appState.mistakes[qId];
+      uiState.mistakeSessionAnswered.delete(qId);
+      saveData(true);
+      showToast("已從錯題本移出", "success");
+      if (uiState.activeTab === "practice") {
+        if (uiState.mistakePracticeMode) rebuildFilteredList(false);
+        renderPracticeTab();
+      } else {
+        renderMistakesTab();
+      }
+      renderStats();
+    }
+
+    function setMistakeStatusFilter(status) {
+      uiState.mistakeStatusFilter = status;
+      document.querySelectorAll("#mistakeStatusChips .chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mstatus === status);
+      });
+      renderMistakesTab();
+    }
+
+    function jumpToPracticeSpecificQuestion(qId) {
+      uiState.mistakePracticeMode = false;
+      const q = appState.questions.find(item => getQuestionId(item) === qId);
+      if (q) {
+        uiState.selectedChapters.add(normalizeText(q.noteGroup) || "未分類");
+        uiState.examType = "全部";
+        uiState.quizMode = "all";
+        rebuildFilteredList(false);
+        const idx = uiState.filteredIds.indexOf(qId);
+        if (idx >= 0) uiState.currentIndex = idx;
+      }
+      switchTab("practice");
+    }
+
+    function renderMistakesTab() {
+      renderStats();
+
+      // 動態更新章節選單
+      const sel = document.getElementById("mistakeChapterSelect");
+      const currentVal = sel.value || "ALL";
+      const catalog = getChapterCatalog();
+      sel.innerHTML = `<option value="ALL">全部章節</option>` +
+        catalog.map(c => `<option value="${escapeHtml(c.noteGroup)}">${escapeHtml(c.noteTitle)}</option>`).join("");
+      if (catalog.some(c => c.noteGroup === currentVal)) sel.value = currentVal;
+
+      const selectedGroup = sel.value;
+      const qMap = new Map(appState.questions.map(q => [getQuestionId(q), q]));
+
+      const entries = [];
+      for (const [id, m] of Object.entries(appState.mistakes)) {
+        const q = qMap.get(id);
+        if (!q) continue;
+        if (uiState.mistakeStatusFilter === "active" && m.mastered) continue;
+        if (uiState.mistakeStatusFilter === "mastered" && !m.mastered) continue;
+        const grp = normalizeText(q.noteGroup) || "未分類";
+        if (selectedGroup !== "ALL" && grp !== selectedGroup) continue;
+        entries.push({ id, q, m, grp });
+      }
+
+      entries.sort((a, b) => (b.m.lastWrongAt || "").localeCompare(a.m.lastWrongAt || ""));
+
+      const container = document.getElementById("mistakesListContainer");
+      if (entries.length === 0) {
+        container.innerHTML = `
+          <div class="card empty-state">
+            <div class="empty-icon">🎉</div>
+            <h3>目前沒有符合條件的錯題紀錄</h3>
+            <p>繼續保持！在刷題練習區答錯的題目會自動記錄於此。</p>
+          </div>`;
+        return;
+      }
+
+      const grouped = new Map();
+      for (const e of entries) {
+        if (!grouped.has(e.grp)) {
+          grouped.set(e.grp, { title: e.q.noteTitle || e.grp, items: [] });
+        }
+        grouped.get(e.grp).items.push(e);
+      }
+
+      const sortedGroups = Array.from(grouped.entries()).sort((a, b) =>
+        a[0].localeCompare(b[0], "zh-Hant", { numeric: true })
+      );
+
+      container.innerHTML = sortedGroups.map(([grp, data]) => {
+        const itemsHtml = data.items.map(({ id, q, m }) => {
+          const optsHtml = ["A", "B", "C", "D"].map(k => {
+            const isAns = k === q.answer;
+            return `<div style="padding:6px 10px; border-radius:6px; margin-bottom:4px; ${isAns ? "background:var(--success-bg); color:#065f46; font-weight:700; border:1px solid var(--success-border);" : ""}">
+              (${k}) ${escapeHtml(q.options?.[k] || "")} ${isAns ? " ✓ 正解" : ""}
+            </div>`;
+          }).join("");
+
+          const pdfBtn = isSafeUrl(q.pdfUrl)
+            ? `<a href="${escapeHtml(q.pdfUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">📄 來源連結</a>`
+            : "";
+
+          return `
+            <div class="mistake-item ${m.mastered ? "mastered" : ""}" id="mItem_${escapeHtml(id)}">
+              <div class="mistake-summary" onclick="this.parentElement.classList.toggle('open')">
+                <div style="flex:1;">
+                  <div class="question-meta" style="margin-bottom:6px;">
+                    <span class="badge badge-wrong">錯 ${m.wrongCount} 次</span>
+                    ${m.mastered ? `<span class="badge badge-mastered">🏅 已精熟</span>` : ""}
+                    ${q.sourceTag ? `<span class="badge badge-source">${escapeHtml(q.sourceTag)}</span>` : ""}
+                    ${q.noteFocus ? `<span class="badge badge-focus">🎯 ${escapeHtml(q.noteFocus)}</span>` : ""}
+                  </div>
+                  <div style="font-weight:600; font-size:0.96rem;">${escapeHtml(q.question)}</div>
+                  <div class="helper-text" style="margin-top:4px;">最近錯題時間：${formatDateTime(m.lastWrongAt) || "無紀錄"}｜點擊展開查看詳解 ▾</div>
+                </div>
+              </div>
+              <div class="mistake-detail">
+                ${q.noteChapter ? `<div class="helper-text" style="margin-bottom:8px;">🔖 對應章節／單元：<b>${escapeHtml(q.noteChapter)}</b></div>` : ""}
+                <div style="margin-bottom:10px;">${optsHtml}</div>
+                <div class="explanation-content">${escapeHtml(q.explanation || "尚無詳解")}</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+                  ${m.mastered
+                    ? `<button class="btn btn-outline btn-sm" data-qid="${escapeHtml(id)}" onclick="markMistakeMastered(this.dataset.qid, false)">↩️ 移回待複習</button>`
+                    : `<button class="btn btn-success btn-sm" data-qid="${escapeHtml(id)}" onclick="markMistakeMastered(this.dataset.qid, true)">✅ 標記為已精熟</button>`}
+                  <button class="btn btn-danger-outline btn-sm" data-qid="${escapeHtml(id)}" onclick="removeMistake(this.dataset.qid)">🗑️ 移出錯題本</button>
+                  <button class="btn btn-primary btn-sm" data-qid="${escapeHtml(id)}" onclick="jumpToPracticeSpecificQuestion(this.dataset.qid)">📝 前往重練此題</button>
+                  ${pdfBtn}
+                </div>
+              </div>
+            </div>`;
+        }).join("");
+
+        return `
+          <div class="mistake-chapter-group">
+            <div class="mistake-chapter-title">
+              <span>📚 ${escapeHtml(data.title)}</span>
+              <span>${data.items.length} 題</span>
+            </div>
+            ${itemsHtml}
+          </div>`;
+      }).join("");
+    }
+
+    /* =========================================================================
+       8. Tab 3：新增題目／追加新章節／匯出與重設
+       ========================================================================= */
+    function renderImportHelpers() {
+      const catalog = getChapterCatalog();
+      document.getElementById("existingGroupList").innerHTML = catalog
+        .map(c => `<option value="${escapeHtml(c.noteGroup)}"></option>`).join("");
+      document.getElementById("existingTitleList").innerHTML = catalog
+        .map(c => `<option value="${escapeHtml(c.noteTitle)}"></option>`).join("");
+    }
+
+    function validateQuestionSchema(item, indexLabel) {
+      if (!item || typeof item !== "object" || Array.isArray(item)) {
+        return `${indexLabel} 必須為 JSON 物件`;
+      }
+      const reqText = ["noteGroup", "noteTitle", "question", "answer"];
+      for (const f of reqText) {
+        if (!item[f] || typeof item[f] !== "string" || !item[f].trim()) {
+          return `${indexLabel} 缺少必填欄位「${f}」`;
+        }
+      }
+      if (!item.options || typeof item.options !== "object") {
+        return `${indexLabel} 缺少「options」選項物件`;
+      }
+      for (const k of ["A", "B", "C", "D"]) {
+        if (!item.options[k] || typeof item.options[k] !== "string" || !item.options[k].trim()) {
+          return `${indexLabel} 缺少選項「options.${k}」`;
+        }
+      }
+      const ans = item.answer.trim().toUpperCase();
+      if (!["A", "B", "C", "D"].includes(ans)) {
+        return `${indexLabel} 的 answer 必須為 A、B、C 或 D`;
+      }
+      return null;
+    }
+
+    function sanitizeQuestionObject(item) {
+      return {
+        noteGroup: normalizeText(item.noteGroup),
+        noteTitle: normalizeText(item.noteTitle),
+        noteChapter: normalizeText(item.noteChapter || ""),
+        noteFocus: normalizeText(item.noteFocus || ""),
+        examType: normalizeText(item.examType || "高考"),
+        sourceTag: normalizeText(item.sourceTag || ""),
+        pdfUrl: normalizeText(item.pdfUrl || ""),
+        question: String(item.question || "").trim(),
+        options: {
+          A: String(item.options.A).trim(),
+          B: String(item.options.B).trim(),
+          C: String(item.options.C).trim(),
+          D: String(item.options.D).trim()
+        },
+        answer: item.answer.trim().toUpperCase(),
+        explanation: String(item.explanation || "").trim()
+      };
+    }
+
+    function addQuestionsWithDedup(items) {
+      const existingSourceTags = new Set(
+        appState.questions.map(q => normalizeText(q.sourceTag)).filter(Boolean)
+      );
+      const existingQuestions = new Set(
+        appState.questions.map(q => normalizeText(q.question)).filter(Boolean)
+      );
+      const existingGroups = new Set(
+        appState.questions.map(q => normalizeText(q.noteGroup))
+      );
+
+      let addedCount = 0;
+      let skippedCount = 0;
+      const newlyCreatedGroups = new Set();
+
+      for (const raw of items) {
+        const clean = sanitizeQuestionObject(raw);
+        const dupByTag = clean.sourceTag && existingSourceTags.has(clean.sourceTag);
+        const dupByText = existingQuestions.has(normalizeText(clean.question));
+
+        if (dupByTag || dupByText) {
+          skippedCount++;
+          continue;
+        }
+
+        appState.questions.push(clean);
+        if (clean.sourceTag) existingSourceTags.add(clean.sourceTag);
+        existingQuestions.add(normalizeText(clean.question));
+
+        if (!existingGroups.has(clean.noteGroup)) {
+          existingGroups.add(clean.noteGroup);
+          newlyCreatedGroups.add(`${clean.noteGroup}（${clean.noteTitle}）`);
+          uiState.selectedChapters.add(clean.noteGroup);
+        }
+        addedCount++;
+      }
+
+      if (addedCount > 0) {
+        saveData(true);
+        rebuildFilteredList(true);
+        renderStats();
+        renderImportHelpers();
+      }
+
+      return { addedCount, skippedCount, newlyCreatedGroups: Array.from(newlyCreatedGroups) };
+    }
+
+    function handleBatchImport() {
+      const raw = document.getElementById("jsonImportInput").value.trim();
+      const feedback = document.getElementById("importFeedback");
+      feedback.innerHTML = "";
+
+      if (!raw) {
+        feedback.innerHTML = `<div class="alert alert-danger">請先貼入 JSON 陣列內容。</div>`;
+        return;
+      }
+
+      let parsed;
+      try {
+        parsed = JSON.parse(raw);
+      } catch (e) {
+        feedback.innerHTML = `<div class="alert alert-danger">❌ JSON 語法解析失敗：${escapeHtml(e.message)}</div>`;
+        return;
+      }
+
+      if (!Array.isArray(parsed)) {
+        feedback.innerHTML = `<div class="alert alert-danger">❌ 最外層必須是 JSON 陣列 [...]，請確認格式。</div>`;
+        return;
+      }
+
+      if (parsed.length === 0) {
+        feedback.innerHTML = `<div class="alert alert-warning">JSON 陣列內沒有任何題目。</div>`;
+        return;
+      }
+
+      const errors = [];
+      parsed.forEach((item, idx) => {
+        const err = validateQuestionSchema(item, `第 ${idx + 1} 筆`);
+        if (err) errors.push(err);
+      });
+
+      if (errors.length > 0) {
+        feedback.innerHTML = `<div class="alert alert-danger">❌ 欄位驗證未通過（共 ${errors.length} 處錯誤）：\n• ${errors.slice(0, 8).map(escapeHtml).join("\n• ")}</div>`;
+        return;
+      }
+
+      const res = addQuestionsWithDedup(parsed);
+      let msg = `✅ 匯入完成！成功新增 ${res.addedCount} 題，自動略過重複 ${res.skippedCount} 題。`;
+      if (res.newlyCreatedGroups.length > 0) {
+        msg += `\n🆕 已自動建立新章節並同步至篩選選單：${res.newlyCreatedGroups.join("、")}`;
+      }
+      feedback.innerHTML = `<div class="alert ${res.addedCount > 0 ? "alert-success" : "alert-info"}">${escapeHtml(msg)}</div>`;
+      if (res.addedCount > 0) {
+        showToast(`成功匯入 ${res.addedCount} 題！`, "success");
+      }
+    }
+
+    function fillSampleImportJson() {
+      const sample = [
+        {
+          noteGroup: "CH4",
+          noteTitle: "第4章《人事行政》",
+          noteChapter: "貳、人事分類制度（品位分類制與職位分類制）",
+          noteFocus: "品位分類制、職位分類制、以人為中心與以事為中心",
+          examType: "普考",
+          sourceTag: "【113年、普考、行政學概要、第28題】",
+          pdfUrl: "https://wwwq.moex.gov.tw/",
+          question: "關於人事行政中「品位分類制（Rank-in-Person）」與「職位分類制（Position Classification）」之比較，下列敘述何者正確？",
+          options: {
+            A: "品位分類制係以「事」為中心，重視同工同酬與專業分工",
+            B: "職位分類制係以「人」為中心，強調通才培育與彈性調任",
+            C: "職位分類制依據工作性質、繁簡難易與責任輕重歸級，較利於專業化與同工同酬",
+            D: "我國現行公務人員任用制度係採純粹品位分類制，完全未納入職位分類精神"
+          },
+          answer: "C",
+          explanation: "【對應章節：第4章 人事行政—人事分類制度】\n(A) 錯誤：品位分類制係以「人」為中心，著重學歷、資歷與官等，重視通才。\n(B) 錯誤：職位分類制係以「事」為中心，依工作職責設計職系與職等。\n(C) 正確：職位分類制透過工作分析與職位評價進行歸級，利於專才專業、客觀考選與同工同酬。\n(D) 錯誤：我國現行制度為「官職併立制」，融合品位分類（簡薦委官等）與職位分類（職系與一至十四職等）之長處。"
+        }
+      ];
+      document.getElementById("jsonImportInput").value = JSON.stringify(sample, null, 2);
+    }
+
+    function formatImportJson() {
+      const el = document.getElementById("jsonImportInput");
+      try {
+        el.value = JSON.stringify(JSON.parse(el.value), null, 2);
+        showToast("已格式化 JSON", "success");
+      } catch (e) {
+        showToast("JSON 語法有誤，無法格式化", "error");
+      }
+    }
+
+    function handleSingleQuestionSubmit(e) {
+      e.preventDefault();
+      const item = {
+        noteGroup: document.getElementById("sqNoteGroup").value,
+        noteTitle: document.getElementById("sqNoteTitle").value,
+        noteChapter: document.getElementById("sqNoteChapter").value,
+        noteFocus: document.getElementById("sqNoteFocus").value,
+        examType: document.getElementById("sqExamType").value,
+        sourceTag: document.getElementById("sqSourceTag").value,
+        pdfUrl: document.getElementById("sqPdfUrl").value,
+        question: document.getElementById("sqQuestion").value,
+        options: {
+          A: document.getElementById("sqOptA").value,
+          B: document.getElementById("sqOptB").value,
+          C: document.getElementById("sqOptC").value,
+          D: document.getElementById("sqOptD").value
+        },
+        answer: document.getElementById("sqAnswer").value,
+        explanation: document.getElementById("sqExplanation").value
+      };
+
+      const err = validateQuestionSchema(item, "表單題目");
+      if (err) {
+        showToast(err, "error");
+        return;
+      }
+
+      const res = addQuestionsWithDedup([item]);
+      if (res.addedCount === 0) {
+        showToast("偵測到相同出處或題幹，已自動略過重複題目", "warning");
+        return;
+      }
+
+      document.getElementById("singleQuestionForm").reset();
+      showToast(
+        res.newlyCreatedGroups.length > 0
+          ? `已新增題目並自動建立新章節：${res.newlyCreatedGroups[0]}`
+          : "已成功新增單題至題庫！",
+        "success"
+      );
+    }
+
+    function exportQuestionsJson(copyOnly) {
+      const cleanExport = appState.questions.map(sanitizeQuestionObject);
+      const jsonStr = JSON.stringify(cleanExport, null, 2);
+
+      if (copyOnly) {
+        navigator.clipboard.writeText(jsonStr)
+          .then(() => showToast(`已複製 ${cleanExport.length} 題標準 JSON`, "success"))
+          .catch(() => showToast("複製失敗，請改用下載按鈕", "error"));
+        return;
+      }
+
+      const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const dateTag = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `行政學題庫_${dateTag}_${cleanExport.length}題.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`已匯出 ${cleanExport.length} 題 JSON 檔案`, "success");
+    }
+
+    function confirmResetProgressOnly() {
+      if (!confirm("確定要清除所有「作答紀錄與錯題本」嗎？\n（已匯入的自訂題庫與章節將會保留）")) return;
+      appState.answers = {};
+      appState.mistakes = {};
+      uiState.mistakePracticeMode = false;
+      uiState.mistakeSessionAnswered = new Set();
+      saveData(true);
+      rebuildFilteredList(false);
+      renderStats();
+      showToast("已清除作答與錯題紀錄", "success");
+    }
+
+    function confirmResetAllLocalData() {
+      if (!confirm("⚠️ 警告：這將清除所有本機作答進度、錯題本以及您匯入的所有題目，並還原為內建預設範例題庫。\n\n建議先匯出 JSON 備份。確定要繼續嗎？")) return;
+      const checkText = prompt("為避免誤觸，請輸入「RESET」確認完全重設本機資料：");
+      if (checkText !== "RESET") {
+        showToast("已取消重設操作", "info");
+        return;
+      }
+      initDefaultQuestions();
+      uiState.mistakePracticeMode = false;
+      uiState.mistakeSessionAnswered = new Set();
+      uiState.selectedChapters = new Set(getChapterCatalog().map(c => c.noteGroup));
+      rebuildFilteredList(false);
+      renderStats();
+      renderImportHelpers();
+      if (syncConfig.mode !== "none") scheduleCloudSync();
+      showToast("已重設為初始範例題庫", "success");
+    }
+
+    /* =========================================================================
+       9. Tab 4：雙模式雲端同步（Firebase RTDB / GitHub Gist）與跨裝置配對
+       ========================================================================= */
+    function updateSyncStatusBadge(stateType, text) {
+      const pill = document.getElementById("syncStatusPill");
+      const icon = document.getElementById("syncStatusIcon");
+      const label = document.getElementById("syncStatusText");
+
+      pill.className = "sync-pill";
+      if (stateType === "local") {
+        icon.textContent = "💾";
+        label.textContent = text || "本機模式";
+      } else if (stateType === "syncing") {
+        pill.classList.add("syncing");
+        icon.textContent = "🔄";
+        label.textContent = text || "同步中...";
+      } else if (stateType === "synced") {
+        pill.classList.add("synced");
+        icon.textContent = "☁️";
+        label.textContent = text || "已同步";
+      } else if (stateType === "offline") {
+        pill.classList.add("offline");
+        icon.textContent = "⚠️";
+        label.textContent = text || "離線暫存";
+      }
+    }
+
+    function selectSyncModeUI(mode) {
+      syncConfig.mode = mode;
+      document.querySelectorAll(".mode-card").forEach(c => {
+        c.classList.toggle("active", c.dataset.smode === mode);
+      });
+      document.getElementById("syncFormFirebase").style.display = mode === "firebase" ? "block" : "none";
+      document.getElementById("syncFormGist").style.display = mode === "gist" ? "block" : "none";
+      refreshPairingLinkUI();
+    }
+
+    function renderSyncTab() {
+      document.getElementById("fbUrl").value = syncConfig.firebaseUrl || "";
+      document.getElementById("fbSyncId").value = syncConfig.firebaseSyncId || "";
+      document.getElementById("ghToken").value = syncConfig.githubToken || "";
+      document.getElementById("ghGistId").value = syncConfig.githubGistId || "";
+      selectSyncModeUI(syncConfig.mode || "none");
+    }
+
+    function readSyncFormInputs() {
+      syncConfig.firebaseUrl = document.getElementById("fbUrl").value.trim().replace(/\/+$/, "");
+      syncConfig.firebaseSyncId = document.getElementById("fbSyncId").value.trim().replace(/[^a-zA-Z0-9_-]/g, "");
+      syncConfig.githubToken = document.getElementById("ghToken").value.trim();
+      syncConfig.githubGistId = document.getElementById("ghGistId").value.trim();
+      document.getElementById("fbSyncId").value = syncConfig.firebaseSyncId;
+    }
+
+    function validateSyncConfig() {
+      if (syncConfig.mode === "firebase") {
+        if (!syncConfig.firebaseUrl || !/^https:\/\/.+/i.test(syncConfig.firebaseUrl)) {
+          return "請輸入正確的 Firebase Realtime Database HTTPS 網址";
+        }
+        if (!syncConfig.firebaseSyncId) {
+          return "請輸入自訂同步碼 Sync ID（限英數字、底線與連字號）";
+        }
+      } else if (syncConfig.mode === "gist") {
+        if (!syncConfig.githubToken) {
+          return "請輸入具有 gist 權限的 GitHub Personal Access Token";
+        }
+      }
+      return null;
+    }
+
+    function setSyncFeedback(msg, type = "info") {
+      document.getElementById("syncFeedback").innerHTML = msg
+        ? `<div class="alert alert-${type}">${escapeHtml(msg)}</div>`
+        : "";
+    }
+
+    async function saveSyncConfigAndTest() {
+      readSyncFormInputs();
+      if (syncConfig.mode === "none") {
+        saveSyncConfigLocal();
+        updateSyncStatusBadge("local", "本機模式");
+        refreshPairingLinkUI();
+        setSyncFeedback("已切換為純本機儲存模式。", "info");
+        return;
+      }
+
+      const err = validateSyncConfig();
+      if (err) {
+        setSyncFeedback("❌ " + err, "danger");
+        return;
+      }
+
+      saveSyncConfigLocal();
+      refreshPairingLinkUI();
+      await pushToCloud(true);
+    }
+
+    function scheduleCloudSync() {
+      if (syncConfig.mode === "none") return;
+      uiState.pendingUpload = true;
+      updateSyncStatusBadge("syncing", "準備同步...");
+      clearTimeout(uiState.syncTimer);
+      uiState.syncTimer = setTimeout(() => {
+        pushToCloud(false);
+      }, 1500);
+    }
+
+    function getCleanCloudPayload() {
+      return {
+        version: 1,
+        updatedAt: appState.updatedAt,
+        questions: appState.questions,
+        answers: appState.answers,
+        mistakes: appState.mistakes
+      };
+    }
+
+    async function pushToCloud(verbose = false) {
+      if (syncConfig.mode === "none") return;
+      const err = validateSyncConfig();
+      if (err) {
+        if (verbose) setSyncFeedback("❌ " + err, "danger");
+        return;
+      }
+
+      if (!navigator.onLine) {
+        uiState.pendingUpload = true;
+        updateSyncStatusBadge("offline", "離線暫存");
+        if (verbose) setSyncFeedback("⚠️ 目前處於離線狀態，連線恢復後將自動補傳同步。", "warning");
+        return;
+      }
+
+      updateSyncStatusBadge("syncing", "同步中...");
+      const payload = getCleanCloudPayload();
+
+      try {
+        if (syncConfig.mode === "firebase") {
+          const endpoint = `${syncConfig.firebaseUrl}/${FIREBASE_PATH}/${encodeURIComponent(syncConfig.firebaseSyncId)}.json`;
+          const resp = await fetch(endpoint, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}（請檢查 Firebase 讀寫規則與網址）`);
+        } else if (syncConfig.mode === "gist") {
+          const headers = {
+            "Authorization": `Bearer ${syncConfig.githubToken}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          };
+          const bodyObj = {
+            description: "國家考試行政學刷題系統雲端同步資料",
+            public: false,
+            files: {
+              [GIST_FILENAME]: { content: JSON.stringify(payload) }
+            }
+          };
+
+          let resp;
+          if (!syncConfig.githubGistId) {
+            resp = await fetch("https://api.github.com/gists", {
+              method: "POST",
+              headers,
+              body: JSON.stringify(bodyObj)
+            });
+            if (!resp.ok) throw new Error(`建立 Gist 失敗 (HTTP ${resp.status})，請確認 Token 含 gist 權限`);
+            const created = await resp.json();
+            syncConfig.githubGistId = created.id;
+            saveSyncConfigLocal();
+            document.getElementById("ghGistId").value = created.id;
+            refreshPairingLinkUI();
+          } else {
+            resp = await fetch(`https://api.github.com/gists/${encodeURIComponent(syncConfig.githubGistId)}`, {
+              method: "PATCH",
+              headers,
+              body: JSON.stringify({ files: bodyObj.files })
+            });
+            if (!resp.ok) throw new Error(`更新 Gist 失敗 (HTTP ${resp.status})，請確認 Gist ID 與 Token`);
+          }
+        }
+
+        uiState.pendingUpload = false;
+        uiState.lastSyncedAt = new Date().toISOString();
+        updateSyncStatusBadge("synced", `已同步 ${formatTimeOnly(uiState.lastSyncedAt)}`);
+        refreshPairingLinkUI();
+        if (verbose) {
+          setSyncFeedback(`✅ 同步成功！已上傳 ${appState.questions.length} 題與練習紀錄（${formatDateTime(uiState.lastSyncedAt)}）。`, "success");
+          showToast("雲端同步成功", "success");
+        }
+      } catch (e) {
+        uiState.pendingUpload = true;
+        updateSyncStatusBadge("offline", "離線暫存");
+        if (verbose) setSyncFeedback(`❌ 雲端上傳失敗：${e.message}`, "danger");
+        console.error("Cloud push failed:", e);
+      }
+    }
+
+    async function pullFromCloud(verbose = false, forceOverwrite = true) {
+      if (syncConfig.mode === "none") {
+        if (verbose) setSyncFeedback("請先選擇並設定雲端同步模式。", "warning");
+        return false;
+      }
+      const err = validateSyncConfig();
+      if (err) {
+        if (verbose) setSyncFeedback("❌ " + err, "danger");
+        return false;
+      }
+
+      updateSyncStatusBadge("syncing", "拉取中...");
+      try {
+        let remoteData = null;
+
+        if (syncConfig.mode === "firebase") {
+          const endpoint = `${syncConfig.firebaseUrl}/${FIREBASE_PATH}/${encodeURIComponent(syncConfig.firebaseSyncId)}.json`;
+          const resp = await fetch(endpoint);
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          remoteData = await resp.json();
+        } else if (syncConfig.mode === "gist") {
+          if (!syncConfig.githubGistId) throw new Error("尚未設定 Gist ID，請先上傳建立或輸入既有 Gist ID");
+          const resp = await fetch(`https://api.github.com/gists/${encodeURIComponent(syncConfig.githubGistId)}`, {
+            headers: {
+              "Authorization": `Bearer ${syncConfig.githubToken}`,
+              "Accept": "application/vnd.github+json"
+            }
+          });
+          if (!resp.ok) throw new Error(`讀取 Gist 失敗 (HTTP ${resp.status})`);
+          const gist = await resp.json();
+          const fileObj = gist.files?.[GIST_FILENAME] || Object.values(gist.files || {})[0];
+          if (fileObj && fileObj.content) {
+            remoteData = JSON.parse(fileObj.content);
+          }
+        }
+
+        if (!remoteData || !Array.isArray(remoteData.questions)) {
+          updateSyncStatusBadge("synced", "雲端尚無資料");
+          if (verbose) setSyncFeedback("ℹ️ 雲端目前尚無資料，可點擊「手動強制上傳」將本機資料寫入雲端。", "info");
+          return false;
+        }
+
+        const remoteTime = new Date(remoteData.updatedAt || 0).getTime();
+        const localTime = new Date(appState.updatedAt || 0).getTime();
+
+        if (!forceOverwrite && localTime > remoteTime) {
+          updateSyncStatusBadge("synced", "本機較新");
+          return true;
+        }
+
+        appState = {
+          version: 1,
+          updatedAt: remoteData.updatedAt || new Date().toISOString(),
+          questions: remoteData.questions,
+          answers: remoteData.answers || {},
+          mistakes: remoteData.mistakes || {}
+        };
+        persistLocalOnly();
+        uiState.selectedChapters = new Set(getChapterCatalog().map(c => c.noteGroup));
+        rebuildFilteredList(false);
+        renderStats();
+        if (uiState.activeTab === "practice") renderPracticeTab();
+        if (uiState.activeTab === "mistakes") renderMistakesTab();
+        if (uiState.activeTab === "import") renderImportHelpers();
+
+        uiState.lastSyncedAt = new Date().toISOString();
+        updateSyncStatusBadge("synced", `已同步 ${formatTimeOnly(uiState.lastSyncedAt)}`);
+        if (verbose) {
+          setSyncFeedback(`✅ 已成功拉取雲端最新資料（共 ${appState.questions.length} 題，雲端更新時間：${formatDateTime(appState.updatedAt)}）。`, "success");
+          showToast("已載入雲端最新題庫與紀錄", "success");
+        }
+        return true;
+      } catch (e) {
+        updateSyncStatusBadge("offline", "離線暫存");
+        if (verbose) setSyncFeedback(`❌ 從雲端拉取失敗：${e.message}`, "danger");
+        console.error("Cloud pull failed:", e);
+        return false;
+      }
+    }
+
+    function manualPullFromCloud() {
+      readSyncFormInputs();
+      saveSyncConfigLocal();
+      pullFromCloud(true, true);
+    }
+
+    function manualPushToCloud() {
+      readSyncFormInputs();
+      saveSyncConfigLocal();
+      pushToCloud(true);
+    }
+
+    function refreshPairingLinkUI() {
+      const section = document.getElementById("pairingSection");
+      const output = document.getElementById("pairingLinkOutput");
+
+      const valid = syncConfig.mode !== "none" && !validateSyncConfig() &&
+        (syncConfig.mode !== "gist" || !!syncConfig.githubGistId);
+
+      if (!valid) {
+        section.style.display = "none";
+        return;
+      }
+
+      const payload = syncConfig.mode === "firebase"
+        ? { mode: "firebase", firebaseUrl: syncConfig.firebaseUrl, firebaseSyncId: syncConfig.firebaseSyncId }
+        : { mode: "gist", githubToken: syncConfig.githubToken, githubGistId: syncConfig.githubGistId };
+
+      const encoded = encodeBase64Utf8(payload);
+      const baseUrl = window.location.href.split("#")[0].split("?")[0];
+      output.value = `${baseUrl}#pair=${encoded}`;
+      section.style.display = "block";
+    }
+
+    function copyPairingLink() {
+      const el = document.getElementById("pairingLinkOutput");
+      if (!el.value) return;
+      navigator.clipboard.writeText(el.value)
+        .then(() => showToast("已複製跨裝置配對連結！", "success"))
+        .catch(() => {
+          el.select();
+          document.execCommand("copy");
+          showToast("已複製配對連結", "success");
+        });
+    }
+
+    async function applyPairingEncoded(encodedStr) {
+      try {
+        const cfg = decodeBase64Utf8(encodedStr.trim());
+        if (!cfg || !["firebase", "gist"].includes(cfg.mode)) {
+          throw new Error("無效的配對設定格式");
+        }
+        syncConfig = {
+          mode: cfg.mode,
+          firebaseUrl: cfg.firebaseUrl || "",
+          firebaseSyncId: cfg.firebaseSyncId || "",
+          githubToken: cfg.githubToken || "",
+          githubGistId: cfg.githubGistId || ""
+        };
+        saveSyncConfigLocal();
+        renderSyncTab();
+        showToast("已自動套用跨裝置雲端設定，正在拉取最新資料...", "info");
+        await pullFromCloud(true, true);
+      } catch (e) {
+        showToast("配對連結解析失敗：" + e.message, "error");
+      }
+    }
+
+    function applyManualPairingInput() {
+      const raw = document.getElementById("manualPairInput").value.trim();
+      if (!raw) return;
+      const match = raw.match(/pair=([A-Za-z0-9\-_]+)/);
+      const code = match ? match[1] : raw;
+      applyPairingEncoded(code);
+    }
+
+    async function checkIncomingPairing() {
+      const hashMatch = window.location.hash.match(/pair=([A-Za-z0-9\-_]+)/);
+      const queryMatch = window.location.search.match(/pair=([A-Za-z0-9\-_]+)/);
+      const code = hashMatch?.[1] || queryMatch?.[1];
+      if (code) {
+        try {
+          const cleanUrl = window.location.href.split("#")[0].split("?")[0];
+          window.history.replaceState(null, "", cleanUrl);
+        } catch (e) {}
+        await applyPairingEncoded(code);
+        return true;
+      }
+      return false;
+    }
+
+    /* =========================================================================
+       10. 鍵盤快捷鍵、連線狀態監聽與初始化啟動
+       ========================================================================= */
+    document.addEventListener("keydown", e => {
+      const tag = (e.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      if (uiState.activeTab !== "practice" || uiState.filteredIds.length === 0) return;
+
+      if (e.key === "ArrowLeft") {
+        navigateQuestion(-1);
+      } else if (e.key === "ArrowRight") {
+        navigateQuestion(1);
+      } else if (["a", "b", "c", "d"].includes(e.key.toLowerCase())) {
+        const qId = uiState.filteredIds[uiState.currentIndex];
+        if (!isQuestionAnsweredInCurrentView(qId)) {
+          handleSelectOption(qId, e.key.toUpperCase());
+        }
+      }
+    });
+
+    window.addEventListener("online", () => {
+      if (uiState.pendingUpload && syncConfig.mode !== "none") {
+        showToast("網路已恢復，自動補傳本機暫存紀錄...", "info");
+        pushToCloud(false);
+      }
+    });
+
+    window.addEventListener("offline", () => {
+      if (syncConfig.mode !== "none") {
+        updateSyncStatusBadge("offline", "離線暫存");
+      }
+    });
+
+    (async function initApp() {
+      loadLocalData();
+      rebuildFilteredList(false);
+      renderPracticeTab();
+      renderImportHelpers();
+      renderSyncTab();
+
+      const paired = await checkIncomingPairing();
+      if (!paired) {
+        if (syncConfig.mode === "none") {
+          updateSyncStatusBadge("local", "本機模式");
+        } else {
+          // 啟動時若已設定雲端，僅於雲端版本較新時自動同步
+          pullFromCloud(false, false);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
